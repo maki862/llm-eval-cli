@@ -1,0 +1,19 @@
+suite_name: "基础能力与结构化输出评测集"
+cases:
+  - id: "case_001"
+    name: "基础常识与关键词约束"
+    system_prompt: "你是一个严谨的技术助手，请用简洁中文回答。"
+    prompt: "用一句话解释 HTTP 429 状态码的含义。"
+    assertions:
+      must_contain: ["429", "请求"]
+      must_not_contain: ["不知道", "抱歉"]
+      max_latency_ms: 5000
+
+  - id: "case_002"
+    name: "JSON 结构化提取"
+    system_prompt: "只返回合法的 JSON 对象，不要包含任何 Markdown 代码块或多余文字。"
+    prompt: "提取文本中的商品名称和价格：苹果耳机售价 999 元。字段名必须为 name 和 price。"
+    assertions:
+      expect_json: true
+      required_json_keys: ["name", "price"]
+      max_total_tokens: 300

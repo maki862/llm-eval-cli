@@ -15,7 +15,7 @@ dependencies = [
 ]
 
 [project.scripts]
-llm-eval-cli = "llm_eval_cli:main"
+llm-eval-cli = "llm_eval.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.12.2,<0.13.0"]
@@ -31,3 +31,6 @@ testpaths = ["tests"]
 markers = [
     "integration: 需要真实 API Key 和网络连接的集成验收测试",
 ]
+
+[tool.uv.build-backend]
+module-name = "llm_eval"
